@@ -119,12 +119,12 @@ factory run <tasks_md> --dry-run [--json]
 
 ```bash
 uv run factory run --help
-uv run factory run ../openspec/changes/m0-factory-bootstrap/tasks.md --dry-run
-uv run factory run ../openspec/changes/m0-factory-bootstrap/tasks.md --dry-run --json
-env -u GROQ_API_KEY -u OPENROUTER_API_KEY uv run factory run ../openspec/changes/m0-factory-bootstrap/tasks.md --dry-run --json
+uv run factory run ../openspec/changes/archive/2026-12-05-m0-factory-bootstrap/tasks.md --dry-run
+uv run factory run ../openspec/changes/archive/2026-12-05-m0-factory-bootstrap/tasks.md --dry-run --json
+env -u GROQ_API_KEY -u OPENROUTER_API_KEY uv run factory run ../openspec/changes/archive/2026-12-05-m0-factory-bootstrap/tasks.md --dry-run --json
 ```
 
-The examples use this change's own task list; any OpenSpec `tasks.md` works.
+The examples use the archived Milestone 0 task list (all tasks done, so every entry is `skipped`); any OpenSpec `tasks.md` works.
 
 ### Tracked tasks
 
