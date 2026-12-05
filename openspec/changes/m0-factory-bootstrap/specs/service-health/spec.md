@@ -16,7 +16,11 @@ Let operators and other factory components check that the `core/` service is run
 - **AND** the body is `{"status":"ok","service":"factory-core","version":"0.1.0"}`
 
 ### Requirement: Method and path handling
-A request to `/health` with any method other than `GET` SHALL receive HTTP 405. A request to any path the service does not define SHALL receive HTTP 404.
+A request to `/health` with `HEAD` SHALL receive HTTP 200 with the same headers as `GET` and no body, as RFC 9110 requires of a resource that supports `GET`. A request to `/health` with any method other than `GET` or `HEAD` SHALL receive HTTP 405. A request to any path the service does not define SHALL receive HTTP 404.
+
+#### Scenario: HEAD request
+- **WHEN** a client sends `HEAD /health`
+- **THEN** the response status is 200 and the body is empty
 
 #### Scenario: Wrong method
 - **WHEN** a client sends `POST /health`

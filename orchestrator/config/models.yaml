@@ -1,0 +1,36 @@
+# Model tiers of the factory router. Each tier is tried in order; the router moves to the
+# next deployment of the same tier only when one answers HTTP 429. Every tier ends with a
+# local Ollama deployment, which needs no key and has no rate limit.
+#
+# Keys never go in this file: `api_key_env` names the environment variable that holds
+# the key (see .env.example). Deployments without `api_key_env` are called without a key.
+#
+# Every model ID below was checked against its provider on 2026-12-05. Free-tier IDs
+# change often; re-check them against the source URL before changing this file.
+tiers:
+  fast:
+    # Groq free plan. Groq retired llama-3.1-8b-instant from the free plan on 2026-08-16
+    # and recommends openai/gpt-oss-20b as its replacement.
+    # Source: https://console.groq.com/docs/rate-limits (free plan table),
+    #         https://console.groq.com/docs/deprecations (checked 2026-12-05)
+    - model: groq/openai/gpt-oss-20b
+      api_key_env: GROQ_API_KEY
+    # Source: https://ollama.com/library/llama3.2:3b (checked 2026-12-05)
+    - model: ollama/llama3.2:3b
+      api_base: http://localhost:11434
+  code:
+    # OpenRouter free variant (":free", price 0) of an open-weight coding model.
+    # Source: https://openrouter.ai/api/v1/models (checked 2026-12-05)
+    - model: openrouter/recursive/flint-v1.1:free
+      api_key_env: OPENROUTER_API_KEY
+    # Source: https://ollama.com/library/qwen2.5-coder:7b (checked 2026-12-05)
+    - model: ollama/qwen2.5-coder:7b
+      api_base: http://localhost:11434
+  reasoning:
+    # OpenRouter free variant (":free", price 0) of an open-weight reasoning model.
+    # Source: https://openrouter.ai/api/v1/models (checked 2026-12-05)
+    - model: openrouter/nvidia/nemotron-3-ultra-550b-a55b:free
+      api_key_env: OPENROUTER_API_KEY
+    # Source: https://ollama.com/library/deepseek-r1:8b (checked 2026-12-05)
+    - model: ollama/deepseek-r1:8b
+      api_base: http://localhost:11434

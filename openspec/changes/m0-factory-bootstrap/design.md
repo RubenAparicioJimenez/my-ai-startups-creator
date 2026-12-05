@@ -107,7 +107,7 @@ START -> parse_tasks -> assign_tiers -> [has pending?] -> execute_next -> [has p
 
 - `assign_tiers` plans every task before any execution, so an invalid annotation fails the run with nothing executed, as the spec requires.
 - `execute_next` handles one task per step, which leaves room for per-task checkpoints, retries and human review in later milestones.
-- LangGraph stops a run after 25 steps by default; with one step per task plus three fixed nodes, a file with a little over 20 tasks would hit the limit. The CLI passes `recursion_limit = <line count of tasks.md> + 10`; the line count is an upper bound on the number of tasks, so the limit never cuts a valid run short.
+- LangGraph's default recursion limit has changed across releases: 25 steps in older ones, 10007 (or `LANGGRAPH_DEFAULT_RECURSION_LIMIT`) in langgraph 1.2, the version installed at apply time. A run takes one step per pending task plus three fixed nodes, so the run sets its own limit instead of relying on the default: `recursion_limit = <line count of tasks.md> + 10`. The line count is an upper bound on the number of tasks, so the limit never cuts a valid run short, and a graph bug that loops stops after a bounded number of steps.
 - Execution goes through a `TaskExecutor` protocol (`execute(task: PlannedTask) -> TaskResult`). Milestone 0 ships only `DryRunExecutor`, which uses `ModelRouter.planned_deployment` and never calls `complete`.
 - Alternative: a plain Python loop. Rejected because the factory's later features (checkpoints, interrupts) are what LangGraph is for, and the graph shape is cheap to set up now.
 
@@ -143,7 +143,7 @@ The `GET /health` contract is drafted at `contracts/core/health.openapi.yaml` in
 - [A provider reports a rate limit with a status other than 429] → out of spec for Milestone 0; it propagates as a normal error and shows up in logs.
 - [No cooldown: a rate-limited first deployment is tried again on every call] → one wasted request per call while the limit lasts; accepted until cooldowns enter scope.
 - [LiteLLM is a large dependency with partial typing] → untyped data stays inside `ModelRouter.complete` (D1); any mypy override is scoped to `litellm` modules.
-- [LangGraph's default recursion limit of 25 steps] → computed limit (D6) and a test with a 30-task file.
+- [LangGraph's default recursion limit changes between releases (25 steps in older ones)] → computed limit (D6), a test with a 30-task file, and a test that the computed limit reaches `invoke`.
 - [The OpenAPI contract and the Rust handler drift apart] → no automated contract test in Milestone 0; the Rust test asserts the exact JSON body. A schema-validation test is a candidate for Milestone 1.
 - [Rust toolchain missing locally] → installing `rustup` is a prerequisite before group 1.
 

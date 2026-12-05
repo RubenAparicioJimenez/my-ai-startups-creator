@@ -1,0 +1,41 @@
+openapi: 3.1.0
+info:
+  title: factory-core health API
+  version: 0.1.0
+  description: Liveness endpoint of the factory-core service.
+paths:
+  /health:
+    get:
+      operationId: getHealth
+      summary: Report that the service is running and which version answers.
+      responses:
+        "200":
+          description: The service is running.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthResponse"
+components:
+  schemas:
+    HealthResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - status
+        - service
+        - version
+      properties:
+        status:
+          type: string
+          enum:
+            - ok
+          description: Always "ok" while the service can answer requests.
+        service:
+          type: string
+          const: factory-core
+          description: Name of the answering service.
+        version:
+          type: string
+          description: Package version of the running build (CARGO_PKG_VERSION).
+          examples:
+            - 0.1.0
