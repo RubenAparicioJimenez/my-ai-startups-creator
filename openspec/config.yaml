@@ -1,0 +1,14 @@
+schema: spec-driven
+
+context: |
+  Write every artifact in English.
+  Monorepo: orchestrator/ (Python 3.12+, uv, LangGraph, LiteLLM, Pydantic v2), core/ (Rust, Axum, Tokio), data/ (Python, DuckDB, dbt; not started).
+  Components interoperate only through OpenAPI 3.1 or JSON Schema contracts under openspec/contracts/<component>/. A change that adds or modifies a contract drafts it under openspec/changes/<change-id>/contracts/ with the same relative path, and one of its tasks promotes the draft.
+  Model endpoints are free tiers or self-hosted open-source models only.
+  Builders: rust-builder (core/), python-builder (orchestrator/, data/). Definition of Done is in the root CLAUDE.md.
+
+rules:
+  tasks:
+    - Name the builder in each group heading, for example "## 2. Health endpoint (rust-builder)".
+    - Every task names its verification (test, command or observable result).
+    - Tests never call real model endpoints or the network.

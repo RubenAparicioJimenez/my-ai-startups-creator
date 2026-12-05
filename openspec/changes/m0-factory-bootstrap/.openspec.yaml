@@ -1,0 +1,6 @@
+schema: spec-driven
+created: 2026-12-05
+goal: Prove both toolchains end to end with a tiered model router, a dry-run task state machine and a Rust health endpoint.
+affected_areas:
+  - orchestrator
+  - core
